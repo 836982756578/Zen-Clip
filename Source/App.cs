@@ -1,6 +1,6 @@
-// Zen Clip - Akıllı Pano Yöneticisi
-// Geliştirici: Serkan ŞENTÜRK
-// Telif Hakkı © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.
+// Zen Clip - Smart Clipboard History Manager
+// Developer: Serkan ŞENTÜRK
+// Copyright © 2026 Serkan ŞENTÜRK. All Rights Reserved.
 
 using System;
 using System.Diagnostics;
@@ -23,6 +23,16 @@ namespace ZenClip
         private HwndSource _msgWindow;
         private const int HOTKEY_ID = 9001;
 
+        private ToolStripMenuItem _titleItem;
+        private ToolStripMenuItem _authorItem;
+        private ToolStripMenuItem _openItem;
+        private ToolStripMenuItem _clearItem;
+        private ToolStripMenuItem _langItem;
+        private ToolStripMenuItem _devProfileItem;
+        private ToolStripMenuItem _projectRepoItem;
+        private ToolStripMenuItem _aboutItem;
+        private ToolStripMenuItem _exitItem;
+
         [STAThread]
         public static void Main()
         {
@@ -32,8 +42,11 @@ namespace ZenClip
             if (!createdNew)
             {
                 System.Windows.MessageBox.Show(
-                    "Zen Clip zaten arka planda çalışıyor!\nEkranın sağ altındaki bildirim alanından kontrol edebilir veya Ctrl+Shift+V kısayolunu kullanabilirsiniz.\n\nGeliştirici: Serkan ŞENTÜRK",
-                    "Zen Clip - Akıllı Pano",
+                    Lang.T(
+                        "Zen Clip is already running in the background!\nCheck the system tray or press Ctrl+Shift+V to open your clipboard.\n\nDeveloper: Serkan ŞENTÜRK",
+                        "Zen Clip zaten arka planda çalışıyor!\nEkranın sağ altındaki bildirim alanından kontrol edebilir veya Ctrl+Shift+V kısayolunu kullanabilirsiniz.\n\nGeliştirici: Serkan ŞENTÜRK"
+                    ),
+                    Lang.T("Zen Clip - Smart Clipboard", "Zen Clip - Akıllı Pano"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
                 return;
@@ -48,21 +61,21 @@ namespace ZenClip
             base.OnStartup(e);
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-            // Load Config
             _config = ConfigManager.LoadConfig();
 
-            // Create hidden message window for Hotkey & Clipboard
             CreateMessageWindow();
 
-            // Setup Clip Window
             _clipWindow = new ClipWindow(
                 _config,
                 onItemSelected: (item) => { },
                 onConfigChanged: () => ConfigManager.SaveConfig(_config)
             );
 
-            // Setup Tray Icon
             SetupTrayIcon();
+            Lang.LanguageChanged += () =>
+            {
+                Dispatcher.BeginInvoke(new Action(UpdateTrayTexts));
+            };
 
             // Periodic working set trim for ultra low RAM (~2 MB)
             System.Windows.Threading.DispatcherTimer trimTimer = new System.Windows.Threading.DispatcherTimer
@@ -95,10 +108,7 @@ namespace ZenClip
 
             IntPtr handle = _msgWindow.Handle;
 
-            // Register HotKey Ctrl + Shift + V (VK_V = 0x56)
             NativeMethods.RegisterHotKey(handle, HOTKEY_ID, NativeMethods.MOD_CONTROL | NativeMethods.MOD_SHIFT | NativeMethods.MOD_NOREPEAT, 0x56);
-
-            // Add Clipboard Listener
             NativeMethods.AddClipboardFormatListener(handle);
         }
 
@@ -146,14 +156,12 @@ namespace ZenClip
 
                 text = text.Trim();
 
-                // If identical to most recent item, just bump timestamp
                 if (_config.Items.Count > 0 && _config.Items[0].Text == text)
                 {
                     _config.Items[0].Timestamp = DateTime.Now;
                     return;
                 }
 
-                // Remove previous duplicate if not pinned
                 _config.Items.RemoveAll(i => !i.IsPinned && i.Text == text);
 
                 ClipItem item = new ClipItem
@@ -170,7 +178,6 @@ namespace ZenClip
 
                 _config.Items.Insert(0, item);
 
-                // Enforce max count
                 while (_config.Items.Count > _config.MaxItems)
                 {
                     int lastUnpinned = _config.Items.FindLastIndex(i => !i.IsPinned);
@@ -216,7 +223,6 @@ namespace ZenClip
         private void SetupTrayIcon()
         {
             _trayIcon = new NotifyIcon();
-            _trayIcon.Text = "Zen Clip - Akıllı Pano | Serkan ŞENTÜRK";
             _trayIcon.Icon = LoadAppIcon();
             _trayIcon.Visible = true;
 
@@ -224,73 +230,104 @@ namespace ZenClip
 
             ContextMenuStrip menu = new ContextMenuStrip();
 
-            ToolStripMenuItem titleItem = new ToolStripMenuItem("☯️ Zen Clip - Akıllı Pano");
-            titleItem.Font = new Font(titleItem.Font, System.Drawing.FontStyle.Bold);
-            titleItem.Enabled = false;
-            menu.Items.Add(titleItem);
+            _titleItem = new ToolStripMenuItem();
+            _titleItem.Font = new Font(_titleItem.Font, System.Drawing.FontStyle.Bold);
+            _titleItem.Enabled = false;
+            menu.Items.Add(_titleItem);
 
-            ToolStripMenuItem authorItem = new ToolStripMenuItem("👤 Geliştirici: Serkan ŞENTÜRK");
-            authorItem.Font = new Font(authorItem.Font.FontFamily, 8.5f, System.Drawing.FontStyle.Italic);
-            authorItem.Enabled = false;
-            menu.Items.Add(authorItem);
+            _authorItem = new ToolStripMenuItem();
+            _authorItem.Font = new Font(_authorItem.Font.FontFamily, 8.5f, System.Drawing.FontStyle.Italic);
+            _authorItem.Enabled = false;
+            menu.Items.Add(_authorItem);
 
             menu.Items.Add(new ToolStripSeparator());
 
-            ToolStripMenuItem openItem = new ToolStripMenuItem("📋 Panoyu Aç (Ctrl+Shift+V)");
-            openItem.Click += (s, e) => OnHotKeyTriggered();
-            menu.Items.Add(openItem);
+            _openItem = new ToolStripMenuItem();
+            _openItem.Click += (s, e) => OnHotKeyTriggered();
+            menu.Items.Add(_openItem);
 
-            ToolStripMenuItem clearItem = new ToolStripMenuItem("🧹 Panoyu Temizle");
-            clearItem.Click += (s, e) =>
+            _clearItem = new ToolStripMenuItem();
+            _clearItem.Click += (s, e) =>
             {
                 _config.Items.RemoveAll(i => !i.IsPinned);
                 ConfigManager.SaveConfig(_config);
                 if (_clipWindow != null) _clipWindow.RefreshList();
             };
-            menu.Items.Add(clearItem);
+            menu.Items.Add(_clearItem);
+
+            _langItem = new ToolStripMenuItem();
+            _langItem.Click += (s, e) => Lang.Toggle();
+            menu.Items.Add(_langItem);
 
             menu.Items.Add(new ToolStripSeparator());
 
-            ToolStripMenuItem devProfileItem = new ToolStripMenuItem("🌐 Geliştirici Sayfası (GitHub)");
-            devProfileItem.Click += (s, e) =>
+            _devProfileItem = new ToolStripMenuItem();
+            _devProfileItem.Click += (s, e) =>
             {
                 try { Process.Start(new ProcessStartInfo("https://github.com/836982756578") { UseShellExecute = true }); } catch { }
             };
-            menu.Items.Add(devProfileItem);
+            menu.Items.Add(_devProfileItem);
 
-            ToolStripMenuItem projectRepoItem = new ToolStripMenuItem("⭐ Zen Clip GitHub");
-            projectRepoItem.Click += (s, e) =>
+            _projectRepoItem = new ToolStripMenuItem();
+            _projectRepoItem.Click += (s, e) =>
             {
                 try { Process.Start(new ProcessStartInfo("https://github.com/836982756578/Zen-Clip") { UseShellExecute = true }); } catch { }
             };
-            menu.Items.Add(projectRepoItem);
+            menu.Items.Add(_projectRepoItem);
 
-            ToolStripMenuItem aboutItem = new ToolStripMenuItem("ℹ️ Zen Clip Hakkında");
-            aboutItem.Click += (s, e) =>
+            _aboutItem = new ToolStripMenuItem();
+            _aboutItem.Click += (s, e) =>
             {
                 System.Windows.MessageBox.Show(
-                    "Zen Clip - Akıllı Pano Yöneticisi v1.0.0\n\n" +
-                    "🌟 Geliştirici: Serkan ŞENTÜRK\n" +
-                    "Telif Hakkı: © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.\n\n" +
-                    "Kopyaladığınız tüm metinleri, linkleri, renk kodlarını ve dosyaları hafızada tutar.\n" +
-                    "Ctrl + Shift + V kısayoluyla istediğiniz an çağırabilirsiniz.\n\n" +
-                    "• 100% Bağımsız ve Taşınabilir (Zero-Install Portable)\n" +
-                    "• Tek Tıkla Yapıştırma ve Canlı Renk Önizleme\n" +
-                    "• Akrilik Şeffaf Tasarım ve Ultra Düşük Bellek (~3 MB)\n\n" +
-                    "GitHub: https://github.com/836982756578/Zen-Clip",
-                    "Zen Clip Hakkında",
+                    Lang.T(
+                        "Zen Clip - Smart Clipboard Manager v1.0.0\n\n" +
+                        "🌟 Developer: Serkan ŞENTÜRK\n" +
+                        "Copyright: © 2026 Serkan ŞENTÜRK. All Rights Reserved.\n\n" +
+                        "Keeps track of all your copied texts, links, hex color codes, and file paths.\n" +
+                        "Press Ctrl + Shift + V anytime to summon your clipboard history.\n\n" +
+                        "• 100% Standalone & Portable (Zero-Install)\n" +
+                        "• One-Click Auto-Paste & Live Color Preview\n" +
+                        "• Acrylic Dark Design & Ultra-Low Memory (~3 MB)\n\n" +
+                        "GitHub: https://github.com/836982756578/Zen-Clip",
+                        "Zen Clip - Akıllı Pano Yöneticisi v1.0.0\n\n" +
+                        "🌟 Geliştirici: Serkan ŞENTÜRK\n" +
+                        "Telif Hakkı: © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.\n\n" +
+                        "Kopyaladığınız tüm metinleri, linkleri, renk kodlarını ve dosyaları hafızada tutar.\n" +
+                        "Ctrl + Shift + V kısayoluyla istediğiniz an çağırabilirsiniz.\n\n" +
+                        "• 100% Bağımsız ve Taşınabilir (Zero-Install Portable)\n" +
+                        "• Tek Tıkla Yapıştırma ve Canlı Renk Önizleme\n" +
+                        "• Akrilik Şeffaf Tasarım ve Ultra Düşük Bellek (~3 MB)\n\n" +
+                        "GitHub: https://github.com/836982756578/Zen-Clip"
+                    ),
+                    Lang.T("About Zen Clip", "Zen Clip Hakkında"),
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
             };
-            menu.Items.Add(aboutItem);
+            menu.Items.Add(_aboutItem);
 
             menu.Items.Add(new ToolStripSeparator());
 
-            ToolStripMenuItem exitItem = new ToolStripMenuItem("🚪 Çıkış");
-            exitItem.Click += (s, e) => ExitApplication();
-            menu.Items.Add(exitItem);
+            _exitItem = new ToolStripMenuItem();
+            _exitItem.Click += (s, e) => ExitApplication();
+            menu.Items.Add(_exitItem);
 
             _trayIcon.ContextMenuStrip = menu;
+            UpdateTrayTexts();
+        }
+
+        private void UpdateTrayTexts()
+        {
+            if (_trayIcon == null) return;
+            _trayIcon.Text = Lang.T("Zen Clip - Smart Clipboard | Serkan ŞENTÜRK", "Zen Clip - Akıllı Pano | Serkan ŞENTÜRK");
+            _titleItem.Text = Lang.T("☯️ Zen Clip - Smart Clipboard", "☯️ Zen Clip - Akıllı Pano");
+            _authorItem.Text = Lang.T("👤 Developer: Serkan ŞENTÜRK", "👤 Geliştirici: Serkan ŞENTÜRK");
+            _openItem.Text = Lang.T("📋 Open Clipboard (Ctrl+Shift+V)", "📋 Panoyu Aç (Ctrl+Shift+V)");
+            _clearItem.Text = Lang.T("🧹 Clear History", "🧹 Panoyu Temizle");
+            _langItem.Text = Lang.T("🌐 Language: EN / TR", "🌐 Dil: TR / EN");
+            _devProfileItem.Text = Lang.T("🌐 Developer Page (GitHub)", "🌐 Geliştirici Sayfası (GitHub)");
+            _projectRepoItem.Text = "⭐ Zen Clip GitHub";
+            _aboutItem.Text = Lang.T("ℹ️ About Zen Clip", "ℹ️ Zen Clip Hakkında");
+            _exitItem.Text = Lang.T("🚪 Exit", "🚪 Çıkış");
         }
 
         private Icon LoadAppIcon()

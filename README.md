@@ -1,80 +1,58 @@
-# 📋 Zen Clip - Smart Clipboard History Manager
+<div align="center">
 
-**Developer:** [Serkan ŞENTÜRK](https://github.com/836982756578)  
-**Copyright:** © 2026 Serkan ŞENTÜRK. All Rights Reserved.  
-**License:** MIT  
-**Platform:** Windows 10 / 11 (64-bit & 32-bit Portable)  
+# 📋 Zen Clip
 
-> Modern, lightweight and privacy-first clipboard history manager for Windows. Keep track of copied texts, code snippets, and images effortlessly.
+**Smart, Privacy-First Clipboard History Manager for Windows 10 / 11**
 
----
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/836982756578/Zen-Clip)
+[![Portable](https://img.shields.io/badge/Portable-Zero%20Install-3B82F6?style=for-the-badge)](https://github.com/836982756578/Zen-Clip/releases/latest)
+[![Languages](https://img.shields.io/badge/Languages-English%20%7C%20T%C3%BCrk%C3%A7e-10B981?style=for-the-badge)](https://github.com/836982756578/Zen-Clip)
+[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
+[![Latest Release](https://img.shields.io/badge/Download-Latest%20Release-2563EB?style=for-the-badge&logo=github)](https://github.com/836982756578/Zen-Clip/releases/latest)
 
-## 🇬🇧 English Documentation
+<br />
 
-### ✨ Key Features
-* ⌨️ **Global Shortcut (Win + V / Custom):** Instantly popup clipboard history next to your cursor.
-* 🔍 **Instant Search:** Search through hundreds of copied items by keyword.
-* 📌 **Pin Favorites:** Pin frequently used snippets, templates, and emojis for quick access.
-* 🔒 **100% Local & Offline:** Never transmits clipboard data over the network.
-* 🪶 **Ultra Low Memory:** Under 5 MB RAM usage.
+<img src="docs/screenshots/showcase.png" width="100%" alt="Zen Clip Showcase" />
 
-### 📥 Download & Usage
-1. Download the latest portable .exe from the [Releases](https://github.com/836982756578/Zen-Clip/releases) section.
-2. Run directly — no installer or administrative privileges required.
-3. Enjoy an ultra-lightweight, native Windows experience!
+</div>
 
 ---
 
-## 🇹🇷 Türkçe Açıklama
+## ✨ Key Features
 
-# ☯️ Zen Clip - Akıllı Pano Yöneticisi (Smart Clipboard Manager)
-
-**Geliştirici:** [Serkan ŞENTÜRK](https://github.com/836982756578)  
-**Telif Hakkı:** © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.  
-**Lisans:** MIT  
-**Platform:** Windows 10 / 11 (64-bit & 32-bit)  
-
----
-
-## 🌟 Zen Clip Nedir?
-**Zen Clip**, Windows kullanıcıları için geliştirilmiş sıfır kurulum gerektiren (Portable), ultra hafif (~2-4 MB RAM) ve modern akrilik arayüzlü bir **akıllı pano yöneticisidir**.
-
-Gün içinde `Ctrl + C` yaptığınız tüm metinleri, linkleri, renk kodlarını (HEX), dosya yollarını ve kod parçalarını otomatik olarak kaydeder. İhtiyacınız olduğunda tek bir kısayolla (`Ctrl + Shift + V`) ekranınıza gelir ve seçtiğiniz içeriği anında yapıştırır.
-
----
-
-## 🚀 Öne Çıkan Özellikler
-
-* ⚡ **Tek Kısayolla Çağırma:** `Ctrl + Shift + V` ile fare imlecinizin hemen yanında şık bir arayüz açılır.
-* 📋 **Otomatik İçerik Sınıflandırma:**
-  * 🔗 **Web Linkleri:** Tıklanabilir URL algılama
-  * 🎨 **Renk Kodları:** HEX renk kodlarını `#FF5722` algılayıp yanında **canlı renk kutusu** gösterir
-  * 💻 **Kod Blokları:** Yazılımcılar için monospaced yazı tipiyle biçimlendirilmiş kod önizlemesi
-  * 📁 **Dosya Yolları:** Kopyalanan yerel dosya ve klasörler
-* ⭐ **Sabitleme (Pin) Desteği:** Sürekli kullandığınız şablonları, IBAN'ları veya kodları en tepede sabitleyin.
-* 🔍 **Anında Arama:** Yüzlerce kopyalama geçmişi arasında harf harf filtreleme yapın.
-* 🎯 **Tek Tıkla Doğrudan Yapıştırma (Auto-Paste):** Listedeki bir öğeye tıkladığınızda pencere kaybolur ve o an açık olan programa otomatik yapıştırır (`Ctrl+V`).
-* 🪶 **Ultra Hafif:** Bellek tüketimi sadece **~2 - 4 MB** civarındadır.
-* ☯️ **Taşınabilir (Portable):** Kurulum gerektirmez, doğrudan `ZenClip.exe` dosyasını çalıştırın.
-
----
-
-## 📥 İndirme ve Çalıştırma
-1. [Releases](https://github.com/836982756578/Zen-Clip/releases) bölümünden en güncel **`ZenClip.exe`** dosyasını indirin.
-2. Doğrudan çift tıklayarak çalıştırın.
-3. Herhangi bir yerde bir şeyler kopyalayın (`Ctrl+C`).
-4. **`Ctrl + Shift + V`** tuşlarına basarak panonuzu açın!
-
----
-
-## ⌨️ Kısayollar
-| Kısayol | İşlev |
+| Feature | Description |
 | :--- | :--- |
-| **`Ctrl + Shift + V`** | Zen Clip panosunu aç / kapat |
-| **`Yukarı / Aşağı Oklar`** | Öğeler arasında gezin |
-| **`Enter`** | Seçili öğeyi yapıştır |
-| **`Esc`** | Panoyu kapat |
+| ⌨️ **Global Instant Hotkey** | Press **`Ctrl + Shift + V`** anywhere to summon your clipboard history right next to your mouse cursor. |
+| 🎨 **Smart Content Classification** | Automatically detects URLs, **HEX color codes (with live color swatches)**, formatted monospace code snippets, file paths, and plain text. |
+| 🔍 **Live Search & Filter Chips** | Filter instantly by keyword or category (`All`, `Pinned`, `Text`, `Link`, `Color`, `File`). |
+| ⭐ **Pin Favorites & Auto-Paste** | Pin frequently used snippets to the top and click any card to automatically paste into your active window. |
+| 🌐 **English & Turkish (EN / TR)** | Built-in bilingual UI with instant live switching from the window header (`EN / TR`) and system tray menu. |
+| 🔒 **100% Local & Ultra-Light** | Runs completely offline in ~2–4 MB RAM with zero telemetry and zero installation. |
 
 ---
 
-*Geliştirici: [Serkan ŞENTÜRK](https://github.com/836982756578)*
+## 📥 Installation & Usage
+
+1. Download **`ZenClip.exe`** from the [Latest Release](https://github.com/836982756578/Zen-Clip/releases/latest).
+2. Double-click to run — Zen Clip starts quietly in the system tray.
+3. Copy anything (`Ctrl + C`), then press **`Ctrl + Shift + V`** to open your smart clipboard history.
+4. Click any item to paste immediately, star items to pin them, or click **`EN / TR`** in the header to switch languages.
+
+---
+
+## 🛠️ Build from Source
+
+Zen Clip compiles natively using the built-in Windows .NET Framework C# compiler (`csc.exe`) with zero external dependencies:
+
+```powershell
+git clone https://github.com/836982756578/Zen-Clip.git
+cd Zen-Clip
+.\build.ps1
+```
+
+---
+
+## 📄 License
+
+Distributed under the [MIT License](LICENSE).  
+Developed by **[Serkan ŞENTÜRK](https://github.com/836982756578)** — © 2026 All Rights Reserved.

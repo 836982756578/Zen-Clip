@@ -1,6 +1,6 @@
-// Zen Clip - Akıllı Pano Yöneticisi
-// Geliştirici: Serkan ŞENTÜRK
-// Telif Hakkı © 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.
+// Zen Clip - Smart Clipboard History Manager
+// Developer: Serkan ŞENTÜRK
+// Copyright © 2026 Serkan ŞENTÜRK. All Rights Reserved.
 
 using System;
 using System.Collections.Generic;
@@ -34,9 +34,9 @@ namespace ZenClip
         public string GetTimeAgo()
         {
             TimeSpan diff = DateTime.Now - Timestamp;
-            if (diff.TotalSeconds < 60) return "Az önce";
-            if (diff.TotalMinutes < 60) return string.Format("{0} dk önce", (int)diff.TotalMinutes);
-            if (diff.TotalHours < 24) return string.Format("{0} sa önce", (int)diff.TotalHours);
+            if (diff.TotalSeconds < 60) return Lang.T("Just now", "Az önce");
+            if (diff.TotalMinutes < 60) return string.Format(Lang.T("{0}m ago", "{0} dk önce"), (int)diff.TotalMinutes);
+            if (diff.TotalHours < 24) return string.Format(Lang.T("{0}h ago", "{0} sa önce"), (int)diff.TotalHours);
             return Timestamp.ToString("dd.MM.yyyy HH:mm");
         }
 
@@ -45,10 +45,10 @@ namespace ZenClip
             switch (Type)
             {
                 case ClipType.Url: return "🔗 Link";
-                case ClipType.ColorHex: return "🎨 Renk";
-                case ClipType.FilePath: return "📁 Dosya";
-                case ClipType.CodeSnippet: return "💻 Kod";
-                default: return "📝 Metin";
+                case ClipType.ColorHex: return Lang.T("🎨 Color", "🎨 Renk");
+                case ClipType.FilePath: return Lang.T("📁 File", "📁 Dosya");
+                case ClipType.CodeSnippet: return Lang.T("💻 Code", "💻 Kod");
+                default: return Lang.T("📝 Text", "📝 Metin");
             }
         }
     }
@@ -68,9 +68,9 @@ namespace ZenClip
 
         public ClipConfig()
         {
-            AppName = "Zen Clip - Akıllı Pano Yöneticisi";
+            AppName = "Zen Clip - Smart Clipboard Manager";
             Creator = "Serkan ŞENTÜRK";
-            Copyright = "© 2026 Serkan ŞENTÜRK. Tüm Hakları Saklıdır.";
+            Copyright = "© 2026 Serkan ŞENTÜRK. All Rights Reserved.";
             MaxItems = 150;
             AutoPasteOnSelect = true;
             AcrylicEnabled = true;
